@@ -19,5 +19,5 @@ ClarityCore Compression
 Performs TF-IDF-based semantic compression to reduce token usage while preserving sentiment cues.
 
 CARO (Cost-Aware Reward Optimization)
-Balances predictive accuracy and token efficiency: [R_t = \mathbf{1}[\hat{y}_t = y_t] - \lambda R_c^{(t)} ]
+Balances predictive accuracy and token efficiency
 
