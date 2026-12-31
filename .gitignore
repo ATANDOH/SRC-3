@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.env
+.DS_Store
+*.log
+*.pt
+*.pth
+*.ckpt
+results/*
+!results/.gitkeep
+.vscode/
+.idea/
