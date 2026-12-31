@@ -1,0 +1,11 @@
+text,aspect,sentiment
+The pizza was delicious but the service was slow.,pizza,positive
+The waiter was friendly and the food was fresh.,service,negative
+The ambience was average and the prices were fair.,ambience,neutral
+The pasta tasted terrible.,pasta,negative
+I loved the dessert but hated the waiting time.,dessert,positive
+The menu has many options.,menu,neutral
+The staff were rude.,staff,negative
+The sushi was excellent.,sushi,positive
+The location is convenient.,location,neutral
+The soup was cold.,soup,negative
