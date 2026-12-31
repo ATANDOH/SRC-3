@@ -176,4 +176,4 @@ This project is released under the MIT License.
 
 ## Contact
 
-For questions, please contact the corresponding authors or open an issue on GitHub.
+For questions, please contact the authors or open an issue on GitHub.
