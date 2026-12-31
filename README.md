@@ -10,6 +10,21 @@ SR-C³ is a cost-aware few-shot sentiment analysis framework that combines seman
 
 ![SR-C3 Framework](figures/framework.png)
 
+## Architecture
+
+```mermaid
+flowchart LR
+    D["Labeled examples"] --> A["ASC<br/>Semantic exemplar selection"]
+    A --> C["ClarityCore<br/>TF-IDF prompt compression"]
+    C --> P["Few-shot prompt"]
+    X["Input review or sentence"] --> L["LLM inference"]
+    P --> L
+    L --> Y["Predicted sentiment"]
+    Y --> R["CARO<br/>Correctness and compression reward"]
+    R --> M["RGEM<br/>Reward-guided exemplar memory"]
+    M -. "selection feedback" .-> A
+```
+
 ## Highlights
 
 - **ASC**: Semantic Adaptive Clustering for diverse exemplar selection.
