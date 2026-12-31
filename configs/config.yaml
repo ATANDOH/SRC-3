@@ -2,12 +2,10 @@
 random_seed: 42
 max_samples: 500
 
-# Model settings
 embedding_model: sentence-transformers/all-MiniLM-L6-v2
 llm_model: gpt-4o-mini
-allow_remote: true  # if OPENAI_API_KEY is unavailable, the code falls back to local zero-shot inference
+allow_remote: true
 
-# SR-C3 settings
 k_shot: 5
 lambda_reward: 0.1
 max_buffer: 64
@@ -15,18 +13,15 @@ memory_beta: 0.7
 compression_topk: 8
 cost_per_second: 0.002
 
-# Results
 results_dir: results
 
-# Paths to the sample datasets bundled with this repository.
-# Replace these with full dataset paths for complete experiments.
+# Prepare datasets as described in datasets/README.md.
 datasets:
-  imdb: datasets/sample/imdb_sample.csv
-  amazon: datasets/sample/amazon_sample.csv
-  sst2: datasets/sample/sst2_sample.csv
-  sst5: datasets/sample/sst5_sample.csv
-  restaurant: datasets/sample/restaurant_sample.csv
-  laptop: datasets/sample/laptop_sample.csv
+  imdb: datasets/processed/imdb.csv
+  amazon: datasets/processed/amazon.csv
+  sst2: datasets/processed/sst2.csv
+  sst5: datasets/processed/sst5.csv
+  restaurant: datasets/processed/restaurant.csv
+  laptop: datasets/processed/laptop.csv
 
-# Used only by reproduce_results.py
 reproduce_shots: [1, 2, 4, 5, 10, 20]
