@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "SR-C3: Adaptive prompt compression and exemplar selection for efficient few-shot sentiment analysis"
+authors:
+  - family-names: Atandoh
+    given-names: Peter
+  - family-names: Li
+    given-names: Yongkang
+  - family-names: Guo
+    given-names: Weikang
+  - family-names: Guo
+    given-names: Jinyu
+  - family-names: Zou
+    given-names: Jie
+version: 1.0.0
+date-released: 2026-01-01
+preferred-citation:
+  type: article
+  title: "Less is more: Adaptive prompt compression and exemplar selection for efficient few-shot sentiment analysis"
+  authors:
+    - family-names: Atandoh
+      given-names: Peter
+    - family-names: Li
+      given-names: Yongkang
+    - family-names: Guo
+      given-names: Weikang
+    - family-names: Guo
+      given-names: Jinyu
+    - family-names: Zou
+      given-names: Jie
+  journal: "Expert Systems with Applications"
+  year: 2026
+  publisher: Elsevier
+  doi: "10.1016/j.eswa.2026.132138"
