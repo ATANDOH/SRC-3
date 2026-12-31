@@ -8,20 +8,7 @@ Peter Atandoh, Yongkang Li, Weikang Guo, Jinyu Guo, Jie Zou
 
 SR-C³ is a cost-aware few-shot sentiment analysis framework that combines semantic exemplar selection, reward-guided memory, and prompt compression for efficient LLM-based inference.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    D["Labeled examples"] --> A["ASC\nSemantic exemplar selection"]
-    A --> C["ClarityCore\nTF-IDF prompt compression"]
-    C --> P["Few-shot prompt"]
-    X["Input review or sentence"] --> L["LLM inference"]
-    P --> L
-    L --> Y["Predicted sentiment"]
-    Y --> R["CARO\nCorrectness and compression reward"]
-    R --> M["RGEM\nReward-guided exemplar memory"]
-    M -. "selection feedback" .-> A
-```
+![SR-C3 Framework](figures/framework.png)
 
 ## Highlights
 
@@ -37,7 +24,7 @@ flowchart LR
 SR-C3/
 ├── src/                  # Core implementation
 ├── configs/              # Experiment configuration
-├── datasets/sample/      # Small sample datasets for smoke tests
+├── datasets/             # Dataset source links and local data paths
 ├── examples/             # Minimal usage example
 ├── figures/              # Framework figure
 ├── results/              # Generated outputs
@@ -49,7 +36,7 @@ SR-C3/
 ## Installation
 
 ```bash
-git clone https://github.com/ATANDOH/SRC-3.git
+git clone https://github.com/YOUR_USERNAME/SR-C3.git
 cd SR-C3
 pip install -r requirements.txt
 ```
@@ -63,13 +50,13 @@ conda activate sr-c3
 
 ## Quick Start
 
-Run the default experiment on the bundled sample datasets:
+After obtaining and preparing the datasets listed in [datasets/README.md](datasets/README.md), run:
 
 ```bash
 python run.py --no-remote
 ```
 
-The `--no-remote` flag uses the local zero-shot fallback and does not require an API key.
+The `--no-remote` flag uses the local zero-shot fallback and does not require an API key. Dataset files must be prepared at the paths in `configs/config.yaml`.
 
 To use an OpenAI-compatible remote LLM:
 
@@ -86,9 +73,7 @@ export OPENAI_API_BASE="https://your-proxy-url/v1"
 
 ## Datasets
 
-This repository includes small sample datasets in `datasets/sample/` only for testing the code.
-
-For full experiments, place the complete datasets in the `datasets/` folder and update `configs/config.yaml`.
+This repository does not redistribute dataset samples. Original sources, citation details, expected schemas, and preparation notes are listed in [datasets/README.md](datasets/README.md). Place prepared CSV files under `datasets/processed/` and update `configs/config.yaml` as needed.
 
 Supported dataset types:
 
@@ -166,8 +151,7 @@ with `R_c` denoting the compression ratio.
   journal={Expert Systems with Applications},
   pages={132138},
   year={2026},
-  publisher={Elsevier},
-  doi={10.1016/j.eswa.2026.132138}
+  publisher={Elsevier}
 }
 ```
 
