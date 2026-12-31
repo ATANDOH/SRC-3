@@ -1,0 +1,19 @@
+name: sr-c3
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy
+      - pandas
+      - matplotlib
+      - seaborn
+      - scikit-learn
+      - sentence-transformers
+      - transformers
+      - torch
+      - openai
+      - scipy
+      - pyyaml
+      - tqdm
