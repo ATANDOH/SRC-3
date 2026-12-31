@@ -8,6 +8,21 @@ Peter Atandoh, Yongkang Li, Weikang Guo, Jinyu Guo, Jie Zou
 
 SR-C³ is a cost-aware few-shot sentiment analysis framework that combines semantic exemplar selection, reward-guided memory, and prompt compression for efficient LLM-based inference.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    D["Labeled examples"] --> A["ASC\nSemantic exemplar selection"]
+    A --> C["ClarityCore\nTF-IDF prompt compression"]
+    C --> P["Few-shot prompt"]
+    X["Input review or sentence"] --> L["LLM inference"]
+    P --> L
+    L --> Y["Predicted sentiment"]
+    Y --> R["CARO\nCorrectness and compression reward"]
+    R --> M["RGEM\nReward-guided exemplar memory"]
+    M -. "selection feedback" .-> A
+```
+
 ## Highlights
 
 - **ASC**: Semantic Adaptive Clustering for diverse exemplar selection.
