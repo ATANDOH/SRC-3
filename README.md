@@ -8,8 +8,6 @@ Peter Atandoh, Yongkang Li, Weikang Guo, Jinyu Guo, Jie Zou
 
 SR-C³ is a cost-aware few-shot sentiment analysis framework that combines semantic exemplar selection, reward-guided memory, and prompt compression for efficient LLM-based inference.
 
-![SR-C3 Framework](figures/framework.png)
-
 ## Highlights
 
 - **ASC**: Semantic Adaptive Clustering for diverse exemplar selection.
