@@ -1,23 +1,167 @@
-# SRC-3
+# SR-C³: Cost-Aware Few-Shot Prompt Optimization
 
- SR-C³: Cost-Aware Few-Shot Prompt Optimization
+Official implementation of the paper:
 
-🔍 Overview
+**Less is more: Adaptive prompt compression and exemplar selection for efficient few-shot sentiment analysis**  
+Peter Atandoh, Yongkang Li, Weikang Guo, Jinyu Guo, Jie Zou  
+*Expert Systems with Applications*, 2026.
 
-SR-C³ is a unified framework for cost-aware few-shot sentiment analysis using large language models (LLMs).
-It integrates exemplar selection, prompt compression, and reward-driven adaptation into a closed-loop inference-time optimization policy.
+SR-C³ is a cost-aware few-shot sentiment analysis framework that combines semantic exemplar selection, reward-guided memory, and prompt compression for efficient LLM-based inference.
 
-Key Components
+![SR-C3 Framework](figures/framework.png)
 
-ASC (Semantic Adaptive Clustering)
-Selects semantically diverse exemplars using embedding-based clustering.
+## Highlights
 
-RGEM (Reward-Guided Exemplar Memory)
-Maintains adaptive exemplar utility via reward feedback and temporal smoothing.
+- **ASC**: Semantic Adaptive Clustering for diverse exemplar selection.
+- **RGEM**: Reward-Guided Exemplar Memory with temporal smoothing.
+- **ClarityCore**: Deterministic TF-IDF prompt compression.
+- **CARO**: Cost-Aware Reward Optimization balancing accuracy and compression.
+- Supports document-, sentence-, and aspect-level sentiment tasks.
 
-ClarityCore Compression
-Performs TF-IDF-based semantic compression to reduce token usage while preserving sentiment cues.
+## Repository Structure
 
-CARO (Cost-Aware Reward Optimization)
-Balances predictive accuracy and token efficiency
+```text
+SR-C3/
+├── src/                  # Core implementation
+├── configs/              # Experiment configuration
+├── datasets/sample/      # Small sample datasets for smoke tests
+├── examples/             # Minimal usage example
+├── figures/              # Framework figure
+├── results/              # Generated outputs
+├── run.py                # Main entry point
+├── reproduce_results.py  # Multi-shot reproduction helper
+└── requirements.txt
+```
 
+## Installation
+
+```bash
+git clone https://github.com/ATANDOH/SRC-3.git
+cd SR-C3
+pip install -r requirements.txt
+```
+
+A Conda environment is also provided:
+
+```bash
+conda env create -f environment.yml
+conda activate sr-c3
+```
+
+## Quick Start
+
+Run the default experiment on the bundled sample datasets:
+
+```bash
+python run.py --no-remote
+```
+
+The `--no-remote` flag uses the local zero-shot fallback and does not require an API key.
+
+To use an OpenAI-compatible remote LLM:
+
+```bash
+export OPENAI_API_KEY="your_api_key_here"
+python run.py
+```
+
+Optional proxy/base URL:
+
+```bash
+export OPENAI_API_BASE="https://your-proxy-url/v1"
+```
+
+## Datasets
+
+This repository includes small sample datasets in `datasets/sample/` only for testing the code.
+
+For full experiments, place the complete datasets in the `datasets/` folder and update `configs/config.yaml`.
+
+Supported dataset types:
+
+| Level | Examples |
+|---|---|
+| Document-level | IMDb, Amazon |
+| Sentence-level | SST-2, SST-5 |
+| Aspect-level | Restaurant, Laptop |
+
+Expected schemas are flexible. The loaders accept common columns such as:
+
+- Document/Sentence: `review`, `text`, or `sentence`; label columns such as `label`, `sentiment`, or `polarity`.
+- Aspect: `text`, `aspect`, and `sentiment`/`polarity`.
+
+## Running Experiments
+
+Default run:
+
+```bash
+python run.py
+```
+
+Override the number of shots:
+
+```bash
+python run.py --k-shot 2
+```
+
+Override the reward weight:
+
+```bash
+python run.py --lambda-reward 0.3
+```
+
+Run multiple shot settings:
+
+```bash
+python reproduce_results.py
+```
+
+## Outputs
+
+Results are written to `results/`:
+
+- `all_dataset_metrics.csv`
+- `all_dataset_metrics.json`
+- per-dataset prediction files
+- per-dataset metric files
+- classification reports
+- confusion matrices
+- metric bar plots
+
+## Method Summary
+
+The SR-C³ pipeline follows:
+
+```text
+ASC → ClarityCore → LLM Inference → CARO → RGEM → ASC
+```
+
+where the reward is defined as:
+
+```text
+R_t = 1[y_hat = y] - lambda * R_c
+```
+
+with `R_c` denoting the compression ratio.
+
+## Citation
+
+```bibtex
+@article{atandoh2026less,
+  title={Less is more: Adaptive prompt compression and exemplar selection for efficient few-shot sentiment analysis},
+  author={Atandoh, Peter and Li, Yongkang and Guo, Weikang and Guo, Jinyu and Zou, Jie},
+  journal={Expert Systems with Applications},
+  pages={132138},
+  year={2026},
+  publisher={Elsevier},
+  doi={10.1016/j.eswa.2026.132138}
+}
+```
+
+## License
+
+This project is released under the MIT License.
+
+## Contact
+
+For questions, please contact the corresponding authors or open an issue on GitHub.
